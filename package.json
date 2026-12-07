@@ -64,7 +64,8 @@
     "skip-chinese-ads",
     "switch-app-store-account",
     "simulate-location",
-    "activity-monitor"
+    "activity-monitor",
+    "clipboard-history"
   ],
   "scripts": {
     "build": "bun run --filter '*' build",
