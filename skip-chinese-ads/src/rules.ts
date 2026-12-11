@@ -1214,7 +1214,9 @@ export const rules: Record<string, (Rule | Rule[])[]> = {
     {
       class: "UIButton",
       label: /^跳过/,
-      within: { class: /^(?:CYTSplashAdSkipView|LYCustomSkipOrCloseView)$/ },
+      within: {
+        class: /^(?:CYTSplashAdSkipView|LYCustomSkipOrCloseView|WBAdFlashAdView)$/,
+      },
     },
     // OSET's own splash: "跳过5s", then a bare "跳过" for videos.
     { class: "OSETAPICloseButton", label: /^跳过(?:\d+s)?$/ },
