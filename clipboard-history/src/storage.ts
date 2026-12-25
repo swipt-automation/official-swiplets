@@ -24,12 +24,19 @@ const clips = sqliteTable(
   ],
 );
 
-const settings = sqliteTable("settings", {
-  id: integer().primaryKey(),
-  maximumSize: integer("maximum_size").notNull(),
+const sources = sqliteTable("sources", {
+  source: text({ enum: ["local", "remote"] }).primaryKey(),
+  text: integer({ mode: "boolean" }).notNull(),
+  richText: integer("rich_text", { mode: "boolean" }).notNull(),
+  link: integer({ mode: "boolean" }).notNull(),
+  image: integer({ mode: "boolean" }).notNull(),
+  file: integer({ mode: "boolean" }).notNull(),
+  maximumImageSize: integer("maximum_image_size"),
+  maximumFileSize: integer("maximum_file_size"),
 });
 
-const defaultMaximumSize = 25_000_000;
+const defaultMaximumImageSize = 5_000_000;
+const defaultMaximumFileSize = 25_000_000;
 
 export type Clip = Pick<
   typeof clips.$inferSelect,
@@ -37,6 +44,8 @@ export type Clip = Pick<
 >;
 export type NewClip = Omit<typeof clips.$inferSelect, "id" | "copied">;
 type Content = Pick<NewClip, "text" | "digest">;
+export type SourceSettings = typeof sources.$inferSelect;
+export type Source = SourceSettings["source"];
 
 const open = () => {
   const db = drizzle(
@@ -67,12 +76,14 @@ const open = () => {
       transaction.run(
         sql`CREATE INDEX IF NOT EXISTS clips_content ON clips (digest, text)`,
       );
-      transaction.run(
-        sql`CREATE TABLE IF NOT EXISTS settings (id INTEGER PRIMARY KEY, maximum_size INTEGER NOT NULL)`,
-      );
-      transaction.run(
-        sql`INSERT OR IGNORE INTO settings VALUES (1, ${defaultMaximumSize})`,
-      );
+      transaction.run(sql`DROP TABLE IF EXISTS settings`);
+      transaction.run(sql`CREATE TABLE IF NOT EXISTS sources (
+        source TEXT PRIMARY KEY, text INTEGER NOT NULL, rich_text INTEGER NOT NULL, link INTEGER NOT NULL, image INTEGER NOT NULL,
+        file INTEGER NOT NULL, maximum_image_size INTEGER, maximum_file_size INTEGER
+      )`);
+      transaction.run(sql`INSERT OR IGNORE INTO sources VALUES
+        ('local', 1, 1, 1, 1, 1, ${defaultMaximumImageSize}, ${defaultMaximumFileSize}),
+        ('remote', 1, 1, 1, 0, 0, ${defaultMaximumImageSize}, ${defaultMaximumFileSize})`);
     },
     { behavior: "immediate" },
   );
@@ -89,11 +100,11 @@ const echoMs = 1_000;
 const clipsDirectory = () => dataDirectory.directory("clips");
 export const clipDirectory = (name: string) => clipsDirectory().directory(name);
 
-export const settingRows = () => db().select().from(settings);
-export const maximumSize = () =>
-  settingRows().get()?.maximumSize ?? defaultMaximumSize;
-export const setMaximumSize = (maximumSize: number) =>
-  db().update(settings).set({ maximumSize }).run();
+export const sourceSettings = () => db().select().from(sources);
+export const setSource = (
+  source: Source,
+  change: Partial<Omit<SourceSettings, "source">>,
+) => db().update(sources).set(change).where(eq(sources.source, source)).run();
 
 const excerpt = {
   id: clips.id,

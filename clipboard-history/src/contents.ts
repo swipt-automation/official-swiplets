@@ -4,10 +4,11 @@ import * as device from "@swipt/api/ios/device";
 import {
   clipDirectory,
   isEcho,
-  maximumSize,
   recordClip,
   setClipCopied,
+  sourceSettings,
   storedClip,
+  type SourceSettings,
 } from "./storage";
 
 interface Representation {
@@ -40,9 +41,12 @@ const imageTypes = [
 ];
 const urlType = "public.url";
 const fileURLType = "public.file-url";
-// Marks what Universal Clipboard synced; iOS refuses to hand out an item that
-// carries it.
-const syncedType = "com.apple.is-remote-clipboard";
+const richTextTypes = [
+  "public.rtf",
+  "public.html",
+  "com.apple.flat-rtfd",
+  "com.apple.webarchive",
+];
 
 const fileTypes: Record<string, string> = {
   "com.adobe.pdf": "PDF",
@@ -136,14 +140,63 @@ async function saveImage(
   await save("preview", previewWidth / width);
 }
 
+function kindOf(type: string, types: readonly string[]) {
+  if (textTypes.includes(type)) return "text";
+  if (type === urlType) return "link";
+  if (imageTypes.includes(type)) return "image";
+  if (
+    type === fileURLType ||
+    (type in fileTypes && !richTextTypes.includes(type))
+  ) {
+    return "file";
+  }
+  if (types.some((other) => textTypes.includes(other))) return "richText";
+  if (types.some((other) => imageTypes.includes(other))) return "image";
+  return "file";
+}
+
+function limitOf(
+  settings: SourceSettings,
+  type: string,
+  types: readonly string[],
+) {
+  const kind = kindOf(type, types);
+  if (!settings[kind]) return -1;
+  switch (kind) {
+    case "image":
+      return settings.maximumImageSize ?? Infinity;
+    case "file":
+      return settings.maximumFileSize ?? Infinity;
+    default:
+      return Infinity;
+  }
+}
+
 export async function readClipboard(signal: AbortSignal) {
+  const sources = sourceSettings().all();
+  let settings = sources[0];
+  let listed: readonly string[] = [];
   const items = await device.pasteboard.items.get({
-    maximumSize: maximumSize(),
+    filter: (type, source, types) => {
+      settings = sources.find((entry) => entry.source === source)!;
+      listed = types;
+      return limitOf(settings, type, types) >= 0;
+    },
     signal,
   });
+  const read = new Set(
+    items.flatMap(({ representations }) =>
+      representations.map(({ type }) => type),
+    ),
+  );
+  const types = listed.filter(
+    (type) => read.has(type) || limitOf(settings, type, listed) < 0,
+  );
   return items.map(({ representations }) =>
-    representations.flatMap(({ type, data }) =>
-      data === null || type === syncedType ? [] : [{ type, data }],
+    representations.flatMap(({ type, size, data }) =>
+      data === null || size > limitOf(settings, type, types)
+        ? []
+        : [{ type, data }],
     ),
   );
 }

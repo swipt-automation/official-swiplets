@@ -4,20 +4,24 @@ import {
   Button,
   ContentUnavailableView,
   ContextMenu,
+  Form,
   Group,
   HStack,
   Host,
   Image,
+  LabeledContent,
   Link,
   List,
+  NavigationDestination,
+  NavigationLink,
   NavigationStack,
-  Picker,
   RNHostView,
   ScrollView,
   Section,
   Spacer,
   SwipeActions,
   Text,
+  TextField,
   Toggle,
   Toolbar,
   ToolbarItem,
@@ -34,10 +38,12 @@ import {
   foregroundStyle,
   frame,
   ignoreSafeArea,
+  keyboardType,
   lineLimit,
   listRowBackground,
   listStyle,
   monospacedDigit,
+  multilineTextAlignment,
   navigationBarTitleDisplayMode,
   navigationTitle,
   padding,
@@ -45,7 +51,6 @@ import {
   presentationDragIndicator,
   resizable,
   searchable,
-  tag,
   textSelection,
   tint,
   type ViewModifier,
@@ -66,9 +71,11 @@ import {
   deleteClip,
   excerptLength,
   latestClips,
-  setMaximumSize,
-  settingRows,
+  setSource,
+  sourceSettings,
   type Clip,
+  type Source,
+  type SourceSettings,
 } from "./storage";
 import { strings } from "./strings";
 
@@ -86,18 +93,15 @@ const iconSize = 28;
 const thumbnailHeight = 80;
 const maximumThumbnails = 4;
 const megabyte = 1_000_000;
-const maximumSizes = [1, 5, 10, 25, 50, 100];
 const copiedMs = 1_200;
 
 const startOfDay = (time: number) => new Date(time).setHours(0, 0, 0, 0);
-const startOfHour = (time: number) => new Date(time).setMinutes(0, 0, 0);
-const isToday = (time: number) => startOfDay(time) === startOfDay(Date.now());
 
 function dayTitle(day: number) {
   const today = new Date();
-  const yesterday = new Date(startOfDay(today.getTime()));
-  yesterday.setDate(yesterday.getDate() - 1);
-  if (day === yesterday.getTime()) return strings.yesterday;
+  if (day === today.setHours(0, 0, 0, 0)) return strings.today;
+  const yesterday = new Date(today);
+  if (day === yesterday.setDate(today.getDate() - 1)) return strings.yesterday;
   const date = new Date(day);
   return date.toLocaleDateString(undefined, {
     ...(date.getFullYear() === today.getFullYear() ? {} : { year: "numeric" }),
@@ -107,20 +111,18 @@ function dayTitle(day: number) {
   });
 }
 
-function groupByPeriod(clips: Clip[]) {
-  const periods: { start: number; clips: Clip[] }[] = [];
+function groupByDay(clips: Clip[]) {
+  const days: { day: number; clips: Clip[] }[] = [];
   for (const clip of clips) {
-    const start = isToday(clip.time)
-      ? startOfHour(clip.time)
-      : startOfDay(clip.time);
-    const last = periods.at(-1);
-    if (last?.start === start) {
+    const day = startOfDay(clip.time);
+    const last = days.at(-1);
+    if (last?.day === day) {
       last.clips.push(clip);
     } else {
-      periods.push({ start, clips: [clip] });
+      days.push({ day, clips: [clip] });
     }
   }
-  return periods;
+  return days;
 }
 
 function formatSize(size: number) {
@@ -163,7 +165,6 @@ export default function App() {
   const { data: clips, updatedAt } = useLiveQuery(latestClips(filter), [
     filter,
   ]);
-  const { data: settings } = useLiveQuery(settingRows());
 
   const appIds = [...new Set(clips.map(({ app }) => app))].sort().join("\n");
   useEffect(() => {
@@ -198,15 +199,15 @@ export default function App() {
     ),
     [apps, copied],
   );
-  const expansion = (start: number) => ({
-    isExpanded: needle !== "" || !collapsed.has(start),
+  const expansion = (day: number) => ({
+    isExpanded: needle !== "" || !collapsed.has(day),
     onIsExpandedChange: (expanded: boolean) =>
       setCollapsed((current) => {
         const next = new Set(current);
         if (expanded) {
-          next.delete(start);
+          next.delete(day);
         } else {
-          next.add(start);
+          next.add(day);
         }
         return next;
       }),
@@ -224,37 +225,19 @@ export default function App() {
           >
             <List modifiers={[listStyle("sidebar")]}>
               {needle === "" && (
-                <Toggle
-                  label={strings.enabled}
-                  isOn={service.enabled}
-                  onIsOnChange={(enabled) => service.setEnabled(enabled)}
-                />
+                <>
+                  <Toggle
+                    label={strings.enabled}
+                    isOn={service.enabled}
+                    onIsOnChange={(enabled) => service.setEnabled(enabled)}
+                  />
+                  <NavigationLink value="configuration">
+                    <Text>{strings.configuration}</Text>
+                  </NavigationLink>
+                </>
               )}
-              {needle === "" && settings.length > 0 && (
-                <Picker
-                  label={strings.maximumSize}
-                  selection={settings[0].maximumSize}
-                  onSelectionChange={setMaximumSize}
-                >
-                  {maximumSizes.map((size) => (
-                    <Text key={size} modifiers={[tag(size * megabyte)]}>
-                      {formatSize(size * megabyte)}
-                    </Text>
-                  ))}
-                </Picker>
-              )}
-              {groupByPeriod(clips).map(({ start, clips: entries }) => (
-                <Section
-                  key={start}
-                  header={
-                    isToday(start) ? (
-                      <Text date={new Date(start)} dateStyle="time" />
-                    ) : (
-                      <Text>{dayTitle(start)}</Text>
-                    )
-                  }
-                  {...expansion(start)}
-                >
+              {groupByDay(clips).map(({ day, clips: entries }) => (
+                <Section key={day} title={dayTitle(day)} {...expansion(day)}>
                   <List.ForEach data={entries} keyExtractor={clipKey}>
                     {renderClip}
                   </List.ForEach>
@@ -290,6 +273,9 @@ export default function App() {
               </ToolbarItem>
             </Toolbar.Content>
           </Toolbar>
+          <NavigationDestination value="configuration">
+            <Configuration />
+          </NavigationDestination>
         </NavigationStack>
         <BottomSheet isPresented={presented} onIsPresentedChange={setPresented}>
           <Group
@@ -319,6 +305,143 @@ export default function App() {
         </BottomSheet>
       </ZStack>
     </Host>
+  );
+}
+
+function Configuration() {
+  const { data: sources } = useLiveQuery(sourceSettings());
+  const [opened, setOpened] = useState<Source>("local");
+  const [presented, setPresented] = useState(false);
+  return (
+    <ZStack>
+      <Toolbar
+        modifiers={[
+          navigationTitle(strings.configuration),
+          navigationBarTitleDisplayMode("inline"),
+        ]}
+      >
+        <Form>
+          <Section title={strings.save}>
+            {sources.map(({ source }) => (
+              <Button
+                key={source}
+                onPress={() => {
+                  setOpened(source);
+                  setPresented(true);
+                }}
+                modifiers={[tint(PlatformColor("label"))]}
+              >
+                <HStack>
+                  <Text>{strings[source]}</Text>
+                  <Spacer />
+                  <Image
+                    systemName="chevron.right"
+                    size={13}
+                    modifiers={[secondary]}
+                  />
+                </HStack>
+              </Button>
+            ))}
+          </Section>
+        </Form>
+      </Toolbar>
+      <BottomSheet isPresented={presented} onIsPresentedChange={setPresented}>
+        <Group modifiers={[presentationDragIndicator("visible")]}>
+          {sources
+            .filter((settings) => settings.source === opened)
+            .map((settings) => (
+              <SourceForm key={settings.source} settings={settings} />
+            ))}
+        </Group>
+      </BottomSheet>
+    </ZStack>
+  );
+}
+
+function SourceForm({ settings }: { settings: SourceSettings }) {
+  const { source } = settings;
+  const toggle = (kind: "text" | "richText" | "link" | "image" | "file") => (
+    <Toggle
+      label={strings[kind]}
+      isOn={settings[kind]}
+      onIsOnChange={(enabled) => setSource(source, { [kind]: enabled })}
+    />
+  );
+  return (
+    <NavigationStack>
+      <Toolbar
+        modifiers={[
+          navigationTitle(strings[source]),
+          navigationBarTitleDisplayMode("inline"),
+        ]}
+      >
+        <Form>
+          <Section
+            footer={
+              source === "remote" ? <Text>{strings.alert}</Text> : undefined
+            }
+          >
+            {toggle("text")}
+            {toggle("richText")}
+            {toggle("link")}
+            {toggle("image")}
+            {toggle("file")}
+          </Section>
+          {(settings.image || settings.file) && (
+            <Section title={strings.maximumSize}>
+              {settings.image && (
+                <MaximumSize
+                  label={strings.image}
+                  size={settings.maximumImageSize}
+                  onChange={(maximumImageSize) =>
+                    setSource(source, { maximumImageSize })
+                  }
+                />
+              )}
+              {settings.file && (
+                <MaximumSize
+                  label={strings.file}
+                  size={settings.maximumFileSize}
+                  onChange={(maximumFileSize) =>
+                    setSource(source, { maximumFileSize })
+                  }
+                />
+              )}
+            </Section>
+          )}
+        </Form>
+      </Toolbar>
+    </NavigationStack>
+  );
+}
+
+function MaximumSize({
+  label,
+  size,
+  onChange,
+}: {
+  label: string;
+  size: number | null;
+  onChange: (size: number | null) => void;
+}) {
+  const text = useNativeState(size === null ? "" : String(size / megabyte));
+  return (
+    <LabeledContent label={label}>
+      <HStack spacing={4}>
+        <TextField
+          text={text}
+          placeholder={strings.unlimited}
+          onTextChange={(value) =>
+            onChange(value === "" ? null : Number(value) * megabyte)
+          }
+          modifiers={[
+            keyboardType("ascii-capable-number-pad"),
+            multilineTextAlignment("trailing"),
+          ]}
+        />
+        {size !== null && <Text>MB</Text>}
+      </HStack>
+    </LabeledContent>
   );
 }
 
@@ -453,24 +576,19 @@ function ClipRow({
             <HStack
               spacing={12}
               modifiers={[
-                alignmentGuide("listRowSeparatorLeading", iconSize + 12),
+                alignmentGuide(
+                  "listRowSeparatorLeading",
+                  app ? iconSize + 12 : 0,
+                ),
               ]}
             >
-              {app ? (
+              {app && (
                 <Image
                   uiImage={app.icon}
                   modifiers={[
                     resizable(),
                     frame({ width: iconSize, height: iconSize }),
                     clipShape("roundedRectangle", 6.5),
-                  ]}
-                />
-              ) : (
-                <Image
-                  systemName="clipboard"
-                  modifiers={[
-                    secondary,
-                    frame({ width: iconSize, height: iconSize }),
                   ]}
                 />
               )}

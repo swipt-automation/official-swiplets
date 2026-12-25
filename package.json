@@ -73,6 +73,6 @@
     "check": "bun run --filter '*' check"
   },
   "devDependencies": {
-    "@swipt/cli": "0.1.0-nightly.142"
+    "@swipt/cli": "0.1.0-nightly.143"
   }
 }
