@@ -65,7 +65,8 @@
     "switch-app-store-account",
     "simulate-location",
     "activity-monitor",
-    "deny-paste"
+    "deny-paste",
+    "clipboard-history"
   ],
   "scripts": {
     "build": "bun run --filter '*' build",
