@@ -1,7 +1,8 @@
 import * as device from "@swipt/api/ios/device";
 import { defineAction, defineExtension, type Schema } from "@swipt/api/swiplet";
 
-import { clipApps, clipText, recordClip, setClipCopied } from "./storage";
+import { copyClip, readClipboard, saveClip } from "./contents";
+import { clipApps } from "./storage";
 
 export interface SourceApp {
   bundleId: string;
@@ -14,16 +15,16 @@ const home = "com.apple.springboard";
 const host = "io.nekohasekai.swipt";
 
 async function captureClipboard(time: number, signal: AbortSignal) {
-  const [foreground, text] = await Promise.all([
+  const [foreground, items] = await Promise.all([
     device.foregroundApplication.get({ signal }),
-    device.pasteboard({ signal }),
+    readClipboard(signal),
   ]);
-  if (signal.aborted || !text?.trim()) return;
-  recordClip({
-    text,
-    app: foreground === home || foreground === host ? null : foreground,
+  if (signal.aborted) return;
+  await saveClip(
+    items,
+    foreground === home || foreground === host ? null : foreground,
     time,
-  });
+  );
 }
 
 const clipId: Schema<number> = {
@@ -37,14 +38,6 @@ const clipId: Schema<number> = {
     },
   },
 };
-
-async function copy(id: number, signal: AbortSignal) {
-  const text = clipText(id);
-  if (text !== undefined) {
-    setClipCopied(id, Date.now());
-    await device.setPasteboard(text, { signal });
-  }
-}
 
 export default defineExtension({
   async run({ signal }) {
@@ -73,7 +66,7 @@ export default defineExtension({
     copyClip: defineAction({
       title: "Copy an Item",
       input: clipId,
-      run: (id, { signal }) => copy(id, signal),
+      run: (id, { signal }) => copyClip(id, signal),
     }),
     sourceApps: defineAction({
       title: "List Source Apps",
