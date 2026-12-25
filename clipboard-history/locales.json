@@ -1,6 +1,6 @@
 {
   "en": {
-    "title": "Clipboard History",
+    "title": "Clipboard",
     "back": "Back",
     "enabled": "Enabled",
     "yesterday": "Yesterday",
@@ -14,7 +14,7 @@
     "clearConfirmation": "Clear the clipboard history?"
   },
   "zh-Hans": {
-    "title": "剪贴板历史记录",
+    "title": "剪贴板",
     "back": "返回",
     "enabled": "启用",
     "yesterday": "昨天",
@@ -28,7 +28,7 @@
     "clearConfirmation": "清除剪贴板历史记录？"
   },
   "zh-Hant": {
-    "title": "剪貼板歷史記錄",
+    "title": "剪貼板",
     "back": "返回",
     "enabled": "啟用",
     "yesterday": "昨天",
@@ -42,7 +42,7 @@
     "clearConfirmation": "要清除剪貼板歷史記錄嗎？"
   },
   "zh-Hant-HK": {
-    "title": "剪貼板歷史記錄",
+    "title": "剪貼板",
     "back": "返回",
     "enabled": "啟用",
     "yesterday": "昨日",
@@ -56,7 +56,7 @@
     "clearConfirmation": "要清除剪貼板歷史記錄嗎？"
   },
   "ar": {
-    "title": "سجل الحافظة",
+    "title": "الحافظة",
     "back": "رجوع",
     "enabled": "ممكَّن",
     "yesterday": "أمس",
@@ -70,7 +70,7 @@
     "clearConfirmation": "هل تريد مسح سجل الحافظة؟"
   },
   "bg": {
-    "title": "История на клипборда",
+    "title": "Клипборд",
     "back": "Назад",
     "enabled": "Активирано",
     "yesterday": "Вчера",
@@ -84,7 +84,7 @@
     "clearConfirmation": "Да се изчисти ли историята на клипборда?"
   },
   "bn": {
-    "title": "ক্লিপবোর্ডের ইতিহাস",
+    "title": "ক্লিপবোর্ড",
     "back": "ফিরে যান",
     "enabled": "সক্রিয়",
     "yesterday": "গতকাল",
@@ -98,7 +98,7 @@
     "clearConfirmation": "ক্লিপবোর্ডের ইতিহাস সাফ করবেন?"
   },
   "ca": {
-    "title": "Historial del porta-retalls",
+    "title": "Porta-retalls",
     "back": "Enrere",
     "enabled": "Activat",
     "yesterday": "Ahir",
@@ -112,7 +112,7 @@
     "clearConfirmation": "Vols buidar l’historial del porta-retalls?"
   },
   "cs": {
-    "title": "Historie schránky",
+    "title": "Schránka",
     "back": "Zpět",
     "enabled": "Zapnuto",
     "yesterday": "Včera",
@@ -126,7 +126,7 @@
     "clearConfirmation": "Vymazat historii schránky?"
   },
   "da": {
-    "title": "Udklipsholderhistorik",
+    "title": "Udklipsholder",
     "back": "Tilbage",
     "enabled": "Slået til",
     "yesterday": "I går",
@@ -140,7 +140,7 @@
     "clearConfirmation": "Vil du rydde udklipsholderhistorikken?"
   },
   "de": {
-    "title": "Zwischenablageverlauf",
+    "title": "Zwischenablage",
     "back": "Zurück",
     "enabled": "Aktiviert",
     "yesterday": "Gestern",
@@ -154,7 +154,7 @@
     "clearConfirmation": "Zwischenablageverlauf löschen?"
   },
   "el": {
-    "title": "Ιστορικό προχείρου",
+    "title": "Πρόχειρο",
     "back": "Πίσω",
     "enabled": "Ενεργό",
     "yesterday": "Χθες",
@@ -168,7 +168,7 @@
     "clearConfirmation": "Εκκαθάριση του ιστορικού προχείρου;"
   },
   "es": {
-    "title": "Historial del portapapeles",
+    "title": "Portapapeles",
     "back": "Atrás",
     "enabled": "Activar",
     "yesterday": "Ayer",
@@ -182,7 +182,7 @@
     "clearConfirmation": "¿Borrar el historial del portapapeles?"
   },
   "es-419": {
-    "title": "Historial del portapapeles",
+    "title": "Portapapeles",
     "back": "Atrás",
     "enabled": "Activar",
     "yesterday": "Ayer",
@@ -196,7 +196,7 @@
     "clearConfirmation": "¿Borrar el historial del portapapeles?"
   },
   "fi": {
-    "title": "Leikepöydän historia",
+    "title": "Leikepöytä",
     "back": "Takaisin",
     "enabled": "Käytössä",
     "yesterday": "Eilen",
@@ -210,7 +210,7 @@
     "clearConfirmation": "Tyhjennetäänkö leikepöydän historia?"
   },
   "fr": {
-    "title": "Historique du presse-papiers",
+    "title": "Presse-papiers",
     "back": "Retour",
     "enabled": "Activé",
     "yesterday": "Hier",
@@ -224,7 +224,7 @@
     "clearConfirmation": "Effacer l’historique du presse-papiers ?"
   },
   "fr-CA": {
-    "title": "Historique du presse-papiers",
+    "title": "Presse-papiers",
     "back": "Retour",
     "enabled": "Activé",
     "yesterday": "Hier",
@@ -238,7 +238,7 @@
     "clearConfirmation": "Effacer l’historique du presse-papiers?"
   },
   "gu": {
-    "title": "ક્લિપબોર્ડ ઇતિહાસ",
+    "title": "ક્લિપબોર્ડ",
     "back": "પાછળ",
     "enabled": "સક્ષમ",
     "yesterday": "ગઈકાલે",
@@ -252,7 +252,7 @@
     "clearConfirmation": "ક્લિપબોર્ડ ઇતિહાસ ક્લિયર કરીએ?"
   },
   "he": {
-    "title": "היסטוריית הלוח",
+    "title": "לוח",
     "back": "הקודם",
     "enabled": "מופעל",
     "yesterday": "אתמול",
@@ -266,7 +266,7 @@
     "clearConfirmation": "לנקות את היסטוריית הלוח?"
   },
   "hi": {
-    "title": "क्लिपबोर्ड इतिहास",
+    "title": "क्लिपबोर्ड",
     "back": "वापस",
     "enabled": "सक्षम",
     "yesterday": "कल",
@@ -280,7 +280,7 @@
     "clearConfirmation": "क्लिपबोर्ड इतिहास को क्लियर करें?"
   },
   "hr": {
-    "title": "Povijest međuspremnika",
+    "title": "Međuspremnik",
     "back": "Natrag",
     "enabled": "Omogućeno",
     "yesterday": "Jučer",
@@ -294,7 +294,7 @@
     "clearConfirmation": "Očistiti povijest međuspremnika?"
   },
   "hu": {
-    "title": "Vágólap előzményei",
+    "title": "Vágólap",
     "back": "Vissza",
     "enabled": "Engedélyezve",
     "yesterday": "Tegnap",
@@ -308,7 +308,7 @@
     "clearConfirmation": "Törli a vágólap előzményeit?"
   },
   "id": {
-    "title": "Riwayat Papan Klip",
+    "title": "Papan Klip",
     "back": "Kembali",
     "enabled": "Diaktifkan",
     "yesterday": "Kemarin",
@@ -322,7 +322,7 @@
     "clearConfirmation": "Bersihkan riwayat papan klip?"
   },
   "it": {
-    "title": "Cronologia appunti",
+    "title": "Appunti",
     "back": "Indietro",
     "enabled": "Abilita",
     "yesterday": "Ieri",
@@ -336,7 +336,7 @@
     "clearConfirmation": "Vuoi cancellare la cronologia degli appunti?"
   },
   "ja": {
-    "title": "クリップボードの履歴",
+    "title": "クリップボード",
     "back": "戻る",
     "enabled": "有効",
     "yesterday": "昨日",
@@ -350,7 +350,7 @@
     "clearConfirmation": "クリップボードの履歴を消去しますか?"
   },
   "kk": {
-    "title": "Алмасу буферінің тарихы",
+    "title": "Алмасу буфері",
     "back": "Артқа",
     "enabled": "Қосулы",
     "yesterday": "Кеше",
@@ -364,7 +364,7 @@
     "clearConfirmation": "Алмасу буферінің тарихын тазалау керек пе?"
   },
   "kn": {
-    "title": "ಕ್ಲಿಪ್‌ಬೋರ್ಡ್ ಇತಿಹಾಸ",
+    "title": "ಕ್ಲಿಪ್‌ಬೋರ್ಡ್",
     "back": "ಹಿಂದೆ",
     "enabled": "ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ",
     "yesterday": "ನಿನ್ನೆ",
@@ -378,7 +378,7 @@
     "clearConfirmation": "ಕ್ಲಿಪ್‌ಬೋರ್ಡ್ ಇತಿಹಾಸವನ್ನು ಕ್ಲಿಯರ್ ಮಾಡಬೇಕೇ?"
   },
   "ko": {
-    "title": "클립보드 기록",
+    "title": "클립보드",
     "back": "뒤로",
     "enabled": "활성화",
     "yesterday": "어제",
@@ -392,7 +392,7 @@
     "clearConfirmation": "클립보드 기록을 지우겠습니까?"
   },
   "lt": {
-    "title": "Iškarpinės istorija",
+    "title": "Iškarpinė",
     "back": "Atgal",
     "enabled": "Įjungta",
     "yesterday": "Vakar",
@@ -406,7 +406,7 @@
     "clearConfirmation": "Išvalyti iškarpinės istoriją?"
   },
   "ml": {
-    "title": "ക്ലിപ്പ്ബോർഡ് ചരിത്രം",
+    "title": "ക്ലിപ്പ്ബോർഡ്",
     "back": "പിന്നോട്ട്",
     "enabled": "പ്രവർത്തനക്ഷമമാക്കി",
     "yesterday": "ഇന്നലെ",
@@ -420,7 +420,7 @@
     "clearConfirmation": "ക്ലിപ്പ്ബോർഡ് ചരിത്രം ക്ലിയർ ചെയ്യണോ?"
   },
   "mr": {
-    "title": "क्लिपबोर्ड इतिहास",
+    "title": "क्लिपबोर्ड",
     "back": "मागे",
     "enabled": "सक्षम",
     "yesterday": "काल",
@@ -434,7 +434,7 @@
     "clearConfirmation": "क्लिपबोर्ड इतिहास क्लिअर करायचा?"
   },
   "ms": {
-    "title": "Sejarah Papan Klip",
+    "title": "Papan Klip",
     "back": "Kembali",
     "enabled": "Didayakan",
     "yesterday": "Semalam",
@@ -448,7 +448,7 @@
     "clearConfirmation": "Kosongkan sejarah papan klip?"
   },
   "nb": {
-    "title": "Utklippstavlehistorikk",
+    "title": "Utklippstavle",
     "back": "Tilbake",
     "enabled": "Aktivert",
     "yesterday": "I går",
@@ -462,7 +462,7 @@
     "clearConfirmation": "Vil du tømme utklippstavlehistorikken?"
   },
   "nl": {
-    "title": "Klembordgeschiedenis",
+    "title": "Klembord",
     "back": "Terug",
     "enabled": "Ingeschakeld",
     "yesterday": "Gisteren",
@@ -476,7 +476,7 @@
     "clearConfirmation": "Klembordgeschiedenis wissen?"
   },
   "or": {
-    "title": "କ୍ଲିପବୋର୍ଡ ଇତିହାସ",
+    "title": "କ୍ଲିପବୋର୍ଡ",
     "back": "ପଛକୁ",
     "enabled": "ସକ୍ଷମ",
     "yesterday": "ଗତକାଲି",
@@ -490,7 +490,7 @@
     "clearConfirmation": "କ୍ଲିପବୋର୍ଡ ଇତିହାସ କ୍ଲିଅର୍ କରିବେ?"
   },
   "pa": {
-    "title": "ਕਲਿੱਪਬੋਰਡ ਇਤਿਹਾਸ",
+    "title": "ਕਲਿੱਪਬੋਰਡ",
     "back": "ਪਿੱਛੇ",
     "enabled": "ਚਾਲੂ",
     "yesterday": "ਕੱਲ੍ਹ",
@@ -504,7 +504,7 @@
     "clearConfirmation": "ਕੀ ਕਲਿੱਪਬੋਰਡ ਇਤਿਹਾਸ ਨੂੰ ਕਲੀਅਰ ਕਰਨਾ ਹੈ?"
   },
   "pl": {
-    "title": "Historia schowka",
+    "title": "Schowek",
     "back": "Wstecz",
     "enabled": "Włączone",
     "yesterday": "Wczoraj",
@@ -518,7 +518,7 @@
     "clearConfirmation": "Wyczyścić historię schowka?"
   },
   "pt-BR": {
-    "title": "Histórico da Área de Transferência",
+    "title": "Área de Transferência",
     "back": "Voltar",
     "enabled": "Ativado",
     "yesterday": "Ontem",
@@ -532,7 +532,7 @@
     "clearConfirmation": "Limpar o histórico da área de transferência?"
   },
   "pt-PT": {
-    "title": "Histórico da área de transferência",
+    "title": "Área de transferência",
     "back": "Anterior",
     "enabled": "Ativo",
     "yesterday": "Ontem",
@@ -546,7 +546,7 @@
     "clearConfirmation": "Limpar o histórico da área de transferência?"
   },
   "ro": {
-    "title": "Istoric clipboard",
+    "title": "Clipboard",
     "back": "Înapoi",
     "enabled": "Activat",
     "yesterday": "Ieri",
@@ -560,7 +560,7 @@
     "clearConfirmation": "Goliți istoricul clipboardului?"
   },
   "ru": {
-    "title": "История буфера обмена",
+    "title": "Буфер обмена",
     "back": "Назад",
     "enabled": "Включено",
     "yesterday": "Вчера",
@@ -574,7 +574,7 @@
     "clearConfirmation": "Очистить историю буфера обмена?"
   },
   "sk": {
-    "title": "História schránky",
+    "title": "Schránka",
     "back": "Späť",
     "enabled": "Zapnuté",
     "yesterday": "Včera",
@@ -588,7 +588,7 @@
     "clearConfirmation": "Vymazať históriu schránky?"
   },
   "sl": {
-    "title": "Zgodovina odložišča",
+    "title": "Odložišče",
     "back": "Nazaj",
     "enabled": "Omogočeno",
     "yesterday": "Včeraj",
@@ -602,7 +602,7 @@
     "clearConfirmation": "Želite počistiti zgodovino odložišča?"
   },
   "sv": {
-    "title": "Urklippshistorik",
+    "title": "Urklipp",
     "back": "Tillbaka",
     "enabled": "Aktiverad",
     "yesterday": "I går",
@@ -616,7 +616,7 @@
     "clearConfirmation": "Vill du rensa urklippshistoriken?"
   },
   "ta": {
-    "title": "கிளிப்போர்டு வரலாறு",
+    "title": "கிளிப்போர்டு",
     "back": "பின்செல்",
     "enabled": "இயக்கப்பட்டது",
     "yesterday": "நேற்று",
@@ -630,7 +630,7 @@
     "clearConfirmation": "கிளிப்போர்டு வரலாற்றை அழிக்கவா?"
   },
   "te": {
-    "title": "క్లిప్‌బోర్డ్ చరిత్ర",
+    "title": "క్లిప్‌బోర్డ్",
     "back": "వెనుకకు",
     "enabled": "ఎనేబుల్ చేయబడింది",
     "yesterday": "నిన్న",
@@ -644,7 +644,7 @@
     "clearConfirmation": "క్లిప్‌బోర్డ్ చరిత్రను క్లియర్ చేయాలా?"
   },
   "th": {
-    "title": "ประวัติคลิปบอร์ด",
+    "title": "คลิปบอร์ด",
     "back": "กลับ",
     "enabled": "เปิดใช้งาน",
     "yesterday": "เมื่อวาน",
@@ -658,7 +658,7 @@
     "clearConfirmation": "ล้างประวัติคลิปบอร์ดหรือไม่"
   },
   "tr": {
-    "title": "Pano Geçmişi",
+    "title": "Pano",
     "back": "Geri",
     "enabled": "Etkin",
     "yesterday": "Dün",
@@ -672,7 +672,7 @@
     "clearConfirmation": "Pano geçmişi temizlensin mi?"
   },
   "uk": {
-    "title": "Історія буфера обміну",
+    "title": "Буфер обміну",
     "back": "Назад",
     "enabled": "Увімкнено",
     "yesterday": "Учора",
@@ -686,7 +686,7 @@
     "clearConfirmation": "Очистити історію буфера обміну?"
   },
   "ur": {
-    "title": "کلپ بورڈ کی سرگزشت",
+    "title": "کلپ بورڈ",
     "back": "واپس",
     "enabled": "فعال",
     "yesterday": "کل",
@@ -700,7 +700,7 @@
     "clearConfirmation": "کلپ بورڈ کی سرگزشت صاف کریں؟"
   },
   "vi": {
-    "title": "Lịch sử bảng nhớ tạm",
+    "title": "Bảng nhớ tạm",
     "back": "Quay lại",
     "enabled": "Bật",
     "yesterday": "Hôm qua",
