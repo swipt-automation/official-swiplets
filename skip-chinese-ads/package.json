@@ -58,9 +58,8 @@
       "zh-Hant-HK": "跳過廣告"
     },
     "icon": {
-      "color": "#2B151B",
-      "ios": "forward.end.fill",
-      "symbolColor": "#FF837A"
+      "color": "purple",
+      "ios": "forward.end.fill"
     },
     "platforms": {
       "ios": {

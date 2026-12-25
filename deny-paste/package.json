@@ -58,9 +58,8 @@
       "zh-Hant-HK": "拒絕貼上"
     },
     "icon": {
-      "color": "#142920",
-      "ios": "doc.on.clipboard.fill",
-      "symbolColor": "#81E2AE"
+      "color": "red",
+      "ios": "hand.raised.fill"
     },
     "platforms": {
       "ios": [

@@ -58,9 +58,8 @@
       "zh-Hant-HK": "模擬位置"
     },
     "icon": {
-      "color": "#102C29",
-      "ios": "location.fill",
-      "symbolColor": "#65E3C3"
+      "color": "blue",
+      "ios": "location.fill"
     },
     "platforms": {
       "ios": {

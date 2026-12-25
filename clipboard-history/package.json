@@ -58,9 +58,8 @@
       "zh-Hant-HK": "剪貼板"
     },
     "icon": {
-      "color": "#2E2410",
-      "ios": "list.clipboard.fill",
-      "symbolColor": "#FFC966"
+      "color": "orange",
+      "ios": "list.clipboard.fill"
     },
     "platforms": {
       "ios": [
