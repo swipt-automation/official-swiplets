@@ -26,6 +26,7 @@ import {
   useNativeState,
 } from "@expo/ui/swift-ui";
 import {
+  alignmentGuide,
   aspectRatio,
   clipShape,
   disabled,
@@ -449,7 +450,12 @@ function ClipRow({
       <ContextMenu>
         <ContextMenu.Trigger>
           <Button onPress={onOpen} modifiers={[tint(PlatformColor("label"))]}>
-            <HStack spacing={12}>
+            <HStack
+              spacing={12}
+              modifiers={[
+                alignmentGuide("listRowSeparatorLeading", iconSize + 12),
+              ]}
+            >
               {app ? (
                 <Image
                   uiImage={app.icon}
