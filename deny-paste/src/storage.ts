@@ -8,12 +8,8 @@ const records = sqliteTable("records", {
   id: integer().primaryKey(),
   app: text().notNull(),
   time: integer().notNull(),
-  method: text({
-    enum: ["directTap", "pressButton", "textRecognition"],
-  }).notNull(),
-  waitMs: integer("wait_ms").notNull(),
-  locateMs: integer("locate_ms").notNull(),
-  tapMs: integer("tap_ms").notNull(),
+  quick: integer({ mode: "boolean" }).notNull(),
+  ms: integer().notNull(),
 });
 
 const buttons = sqliteTable("buttons", {
@@ -29,12 +25,22 @@ const open = () => {
   const db = drizzle(
     openDatabaseSync("deny-paste.db", { enableChangeListener: true }),
   );
-  db.run(sql`CREATE TABLE IF NOT EXISTS records (
-    id INTEGER PRIMARY KEY, app TEXT NOT NULL, time INTEGER NOT NULL, method TEXT NOT NULL,
-    wait_ms INTEGER NOT NULL, locate_ms INTEGER NOT NULL, tap_ms INTEGER NOT NULL
-  )`);
-  db.run(
-    sql`CREATE TABLE IF NOT EXISTS buttons (layout TEXT PRIMARY KEY, x REAL NOT NULL, y REAL NOT NULL)`,
+  db.transaction(
+    (transaction) => {
+      const current = transaction.all(
+        sql`SELECT 1 FROM pragma_table_info('records') WHERE name = 'quick'`,
+      );
+      if (current.length === 0) {
+        transaction.run(sql`DROP TABLE IF EXISTS records`);
+      }
+      transaction.run(sql`CREATE TABLE IF NOT EXISTS records (
+        id INTEGER PRIMARY KEY, app TEXT NOT NULL, time INTEGER NOT NULL, quick INTEGER NOT NULL, ms INTEGER NOT NULL
+      )`);
+      transaction.run(
+        sql`CREATE TABLE IF NOT EXISTS buttons (layout TEXT PRIMARY KEY, x REAL NOT NULL, y REAL NOT NULL)`,
+      );
+    },
+    { behavior: "immediate" },
   );
   return db;
 };

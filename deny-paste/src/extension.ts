@@ -15,7 +15,7 @@ import {
 export interface RecordedApp {
   bundleId: string;
   name: string;
-  icon?: string;
+  icon: string;
 }
 
 const accessChanged = "com.apple.tcc.access.changed";
@@ -101,25 +101,19 @@ async function handleRequest(
 
   const { language, screen } = await device.info(options);
   const layout = `${screen.width}x${screen.height} ${language}`;
+  let tapped = false;
   let record: NewRecord | undefined;
-  const tap = async (
-    app: string,
-    method: NewRecord["method"],
-    button: Point,
-    ready: number,
-  ) => {
+  const tap = async (app: string | null, button: Point, quick: boolean) => {
     const start = Date.now();
     await input.tap(button, options);
-    const tapMs = Date.now() - start;
-    log(`${method} at [${button.map(Math.round)}] for ${app} in ${tapMs}ms`);
-    record = {
-      app,
-      time,
-      method,
-      waitMs: ready - time,
-      locateMs: start - ready,
-      tapMs,
-    };
+    log(
+      `tapped [${button.map(Math.round)}] for ${app} in ${Date.now() - start}ms`,
+    );
+    tapped = true;
+    record =
+      app === null
+        ? undefined
+        : { app, time, quick, ms: Date.now() - time };
     await sleep(promptCloseMs, options);
   };
 
@@ -135,26 +129,21 @@ async function handleRequest(
     if (learned) {
       const app = await requester();
       if (app !== null) {
-        await tap(app, "directTap", learned, Date.now());
+        await tap(app, learned, true);
       }
     }
     while (Date.now() - time < promptLimitMs) {
-      const ready = Date.now();
       const button = await locateDenyButton(signal);
       if (button !== null) {
         writeButton(layout, button);
-        await tap(
-          (await requester()) ?? home,
-          "textRecognition",
-          button,
-          ready,
-        );
-      } else if (record) {
+        log("found the prompt on the screen");
+        await tap(await requester(), button, false);
+      } else if (tapped) {
         log("the prompt is gone");
         return;
       }
     }
-    log(record ? "the prompt is still there" : "no paste prompt on the screen");
+    log(tapped ? "the prompt is still there" : "no paste prompt on the screen");
   } finally {
     if (record) {
       appendRecord(record);
@@ -225,20 +214,18 @@ export default defineExtension({
     recordedApps: defineAction({
       title: "List Recorded Apps",
       async run(_, { signal }) {
+        const recorded = new Set(recordedApps().map(({ app }) => app));
         const installed = await device.installedApplications({ signal });
         return Promise.all(
-          recordedApps().map(
-            async ({ app: bundleId }): Promise<RecordedApp> => {
-              const app = installed.find((it) => it.bundleId === bundleId);
-              return {
+          installed
+            .filter(({ bundleId }) => recorded.has(bundleId))
+            .map(
+              async ({ bundleId, name }): Promise<RecordedApp> => ({
                 bundleId,
-                name: app?.name ?? bundleId,
-                icon: app
-                  ? (await device.applicationIcon(bundleId, { signal })).uri
-                  : undefined,
-              };
-            },
-          ),
+                name,
+                icon: (await device.applicationIcon(bundleId, { signal })).uri,
+              }),
+            ),
         );
       },
     }),
